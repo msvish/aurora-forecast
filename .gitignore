@@ -1,0 +1,25 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Scientific datasets
+data/raw/
+data/processed/
+data/features/
+
+# Local model artifacts
+artifacts/
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Secrets
+.env
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+
+# macOS
+.DS_Store
