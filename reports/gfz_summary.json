@@ -1,0 +1,22 @@
+{
+    "total_observations": 46752,
+    "total_days": 5844,
+    "start": "2010-01-01T00:00:00+00:00",
+    "end": "2026-01-01T00:00:00+00:00",
+    "minimum_kp": 0.0,
+    "maximum_kp": 9.0,
+    "mean_kp": 1.699897544490075,
+    "median_kp": 1.333,
+    "standard_deviation": 1.277551487811464,
+    "missing_values": 0,
+    "storm_days": 662,
+    "storm_day_percentage": 11.328,
+    "daily_storm_distribution": {
+        "G0": 5182,
+        "G1": 450,
+        "G2": 147,
+        "G3": 41,
+        "G4": 23,
+        "G5": 1
+    }
+}
