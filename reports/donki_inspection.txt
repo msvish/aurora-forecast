@@ -1,0 +1,403 @@
+--- NASA DONKI Inspection ---
+Files discovered: 3
+
+================================================================================
+File: data/raw/donki/cme/cme_2024-05-01_2024-05-31.json
+Total records: 144
+
+--- Field Coverage ---
+activeRegionNum              present= 144 missing=   0 null=  89 types=NoneType, int
+activityID                   present= 144 missing=   0 null=   0 types=str
+catalog                      present= 144 missing=   0 null=   0 types=str
+cmeAnalyses                  present= 144 missing=   0 null=   0 types=list
+generalNoteKeywords          present= 144 missing=   0 null=   0 types=list
+instruments                  present= 144 missing=   0 null=   0 types=list
+link                         present= 144 missing=   0 null=   0 types=str
+linkedEvents                 present= 144 missing=   0 null=  95 types=NoneType, list
+morphologyKeywords           present= 144 missing=   0 null=   0 types=list
+note                         present= 144 missing=   0 null=   0 types=str
+sentNotifications            present= 144 missing=   0 null=  80 types=NoneType, list
+sourceLocation               present= 144 missing=   0 null=   0 types=str
+sourceSignatureKeywords      present= 144 missing=   0 null=   0 types=list
+startTime                    present= 144 missing=   0 null=   0 types=str
+submissionTime               present= 144 missing=   0 null=   0 types=str
+versionId                    present= 144 missing=   0 null=   0 types=int
+
+--- Timestamp Coverage ---
+
+Field: startTime
+Available: 144
+Invalid: 0
+Earliest: 2024-05-01 00:48:00+00:00
+Latest: 2024-05-31 04:17:00+00:00
+
+Field: submissionTime
+Available: 144
+Invalid: 0
+Earliest: 2024-05-01 19:51:00+00:00
+Latest: 2025-03-12 16:21:00+00:00
+
+--- Event Identifiers ---
+Identifier field: activityID
+Available identifiers: 144
+Unique identifiers: 144
+Repeated identifiers: 0
+
+--- Submission Delays (Hours) ---
+Available: 144
+Missing: 0
+Negative delays: 0
+count     144.000
+mean      798.987
+std      2126.836
+min         2.367
+50%        21.242
+90%      6247.462
+95%      6617.990
+99%      7035.039
+max      7261.900
+
+--- Nested CME Analyses ---
+CME events: 144
+Total analyses: 182
+Events without analysis: 0
+Events with multiple analyses: 32
+
+--- Field Coverage ---
+enlilList                    present= 182 missing=   0 null=   0 types=list
+featureCode                  present= 182 missing=   0 null=   0 types=str
+halfAngle                    present= 182 missing=   0 null=   0 types=float
+imageType                    present= 182 missing=   0 null=   0 types=str
+isMostAccurate               present= 182 missing=   0 null=   0 types=bool
+latitude                     present= 182 missing=   0 null=   0 types=float
+levelOfData                  present= 182 missing=   0 null=   0 types=int
+link                         present= 182 missing=   0 null=   0 types=str
+longitude                    present= 182 missing=   0 null=  29 types=NoneType, float
+measurementTechnique         present= 182 missing=   0 null=   0 types=str
+minorHalfWidth               present= 182 missing=   0 null= 182 types=NoneType
+note                         present= 182 missing=   0 null=   0 types=str
+speed                        present= 182 missing=   0 null=   0 types=float
+speedMeasuredAtHeight        present= 182 missing=   0 null=  70 types=NoneType, float
+submissionTime               present= 182 missing=   0 null=   0 types=str
+tilt                         present= 182 missing=   0 null= 182 types=NoneType
+time21_5                     present= 182 missing=   0 null=   0 types=str
+type                         present= 182 missing=   0 null=   0 types=str
+
+--- Timestamp Coverage ---
+
+Field: time21_5
+Available: 182
+Invalid: 0
+Earliest: 2024-05-01 06:02:00+00:00
+Latest: 2024-05-31 07:49:00+00:00
+
+Field: submissionTime
+Available: 182
+Invalid: 0
+Earliest: 2024-05-01 19:55:00+00:00
+Latest: 2025-03-19 21:15:00+00:00
+
+--- Submission Delays (Hours) ---
+Available: 182
+Missing: 0
+Negative delays: 17
+count     182.000
+mean      836.882
+std      2163.163
+min        -5.850
+50%        15.133
+90%      6109.718
+95%      6547.416
+99%      6877.534
+max      7399.367
+
+--- Example Nested Analysis ---
+{
+  "isMostAccurate": true,
+  "levelOfData": 0,
+  "time21_5": "2024-05-01T06:02Z",
+  "latitude": -53.0,
+  "longitude": null,
+  "halfAngle": 21.0,
+  "speed": 643.0,
+  "type": "C",
+  "featureCode": "LE",
+  "imageType": "running difference",
+  "measurementTechnique": "Plane-of-sky",
+  "note": "Only POS analysis is possible since the source of this CME is not found on the solar disk and fitting with swpc_cat with two coronagraphs produces good fits with a wide range of longitudes  (at least 90 to 120 deg).",
+  "minorHalfWidth": null,
+  "speedMeasuredAtHeight": null,
+  "tilt": null,
+  "submissionTime": "2024-05-02T00:52Z",
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/CMEAnalysis/30377/-1",
+  "enlilList": []
+}
+
+--- Example Complete Record ---
+{
+  "activityID": "2024-05-01T00:48:00-CME-001",
+  "catalog": "M2M_CATALOG",
+  "startTime": "2024-05-01T00:48Z",
+  "instruments": [
+    {
+      "displayName": "SOHO: LASCO/C2"
+    },
+    {
+      "displayName": "SOHO: LASCO/C3"
+    },
+    {
+      "displayName": "STEREO A: SECCHI/COR2"
+    }
+  ],
+  "sourceLocation": "",
+  "activeRegionNum": null,
+  "note": "Faint CME with a fuzzy front, largely covered by data gaps in SOHO and STEREO coronagraphs. A possible source may be faint outflows/field line movements seen in AIA 171 and 211 on the limb around 2024-05-01T00Z and before.",
+  "morphologyKeywords": [
+    "Other"
+  ],
+  "sourceSignatureKeywords": [],
+  "generalNoteKeywords": [
+    "Faint event; may affect type assignment",
+    "Event fails/disappears before exiting COR2",
+    "Data gap"
+  ],
+  "cmeAnalyses": [
+    {
+      "isMostAccurate": true,
+      "levelOfData": 0,
+      "time21_5": "2024-05-01T06:02Z",
+      "latitude": -53.0,
+      "longitude": null,
+      "halfAngle": 21.0,
+      "speed": 643.0,
+      "type": "C",
+      "featureCode": "LE",
+      "imageType": "running difference",
+      "measurementTechnique": "Plane-of-sky",
+      "note": "Only POS analysis is possible since the source of this CME is not found on the solar disk and fitting with swpc_cat with two coronagraphs produces good fits with a wide range of longitudes  (at least 90 to 120 deg).",
+      "minorHalfWidth": null,
+      "speedMeasuredAtHeight": null,
+      "tilt": null,
+      "submissionTime": "2024-05-02T00:52Z",
+      "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/CMEAnalysis/30377/-1",
+      "enlilList": []
+    }
+  ],
+  "linkedEvents": null,
+  "sentNotifications": null,
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/CME/30376/-1",
+  "submissionTime": "2024-05-02T00:50Z",
+  "versionId": 1
+}
+
+================================================================================
+File: data/raw/donki/cmeanalysis/cmeanalysis_2024-05-01_2024-05-31.json
+Total records: 182
+
+--- Field Coverage ---
+associatedCMEID              present= 182 missing=   0 null=   0 types=str
+associatedCMELink            present= 182 missing=   0 null=   0 types=str
+associatedCMEstartTime       present= 182 missing=   0 null=   0 types=str
+catalog                      present= 182 missing=   0 null=   0 types=str
+dataLevel                    present= 182 missing=   0 null=   0 types=str
+featureCode                  present= 182 missing=   0 null=   0 types=str
+halfAngle                    present= 182 missing=   0 null=   0 types=float
+imageType                    present= 182 missing=   0 null=   0 types=str
+isMostAccurate               present= 182 missing=   0 null=   0 types=bool
+latitude                     present= 182 missing=   0 null=   0 types=float
+link                         present= 182 missing=   0 null=   0 types=str
+longitude                    present= 182 missing=   0 null=  29 types=NoneType, float
+measurementTechnique         present= 182 missing=   0 null=   0 types=str
+minorHalfWidth               present= 182 missing=   0 null= 182 types=NoneType
+note                         present= 182 missing=   0 null=   0 types=str
+speed                        present= 182 missing=   0 null=   0 types=float
+speedMeasuredAtHeight        present= 182 missing=   0 null=  70 types=NoneType, float
+submissionTime               present= 182 missing=   0 null=   0 types=str
+tilt                         present= 182 missing=   0 null= 182 types=NoneType
+time21_5                     present= 182 missing=   0 null=   0 types=str
+type                         present= 182 missing=   0 null=   0 types=str
+versionId                    present= 182 missing=   0 null=   0 types=int
+
+--- Timestamp Coverage ---
+
+Field: time21_5
+Available: 182
+Invalid: 0
+Earliest: 2024-05-01 06:02:00+00:00
+Latest: 2024-05-31 07:49:00+00:00
+
+Field: submissionTime
+Available: 182
+Invalid: 0
+Earliest: 2024-05-01 19:55:00+00:00
+Latest: 2025-03-19 21:15:00+00:00
+
+--- Event Identifiers ---
+Identifier field: associatedCMEID
+Available identifiers: 182
+Unique identifiers: 144
+Repeated identifiers: 32
+
+Repeated identifier examples:
+2024-05-01T06:36:00-CME-001: 3
+2024-05-03T02:48:00-CME-001: 2
+2024-05-03T09:24:00-CME-001: 2
+2024-05-04T01:53:00-CME-001: 2
+2024-05-04T06:53:00-CME-001: 3
+
+--- Submission Delays (Hours) ---
+Available: 182
+Missing: 0
+Negative delays: 17
+count     182.000
+mean      836.882
+std      2163.163
+min        -5.850
+50%        15.133
+90%      6109.718
+95%      6547.416
+99%      6877.534
+max      7399.367
+
+--- CME Physical Measurements ---
+          speed  latitude  longitude  halfAngle
+count   182.000   182.000    153.000    182.000
+mean    753.110    -3.549     19.248     28.813
+std     414.701    33.183     77.864     11.704
+min     232.000   -84.000   -178.000     10.000
+25%     470.250   -23.750    -32.000     18.000
+50%     645.500    -5.000      9.000     27.000
+75%     894.500    15.500     90.000     40.000
+max    2678.000    81.000    176.000     51.000
+
+--- Most Accurate Analysis Flags ---
+isMostAccurate
+True     163
+False     19
+
+--- Example Complete Record ---
+{
+  "catalog": "M2M_CATALOG",
+  "isMostAccurate": true,
+  "time21_5": "2024-05-01T11:11Z",
+  "latitude": -22.0,
+  "longitude": 65.0,
+  "halfAngle": 42.0,
+  "speed": 794.0,
+  "type": "C",
+  "associatedCMEID": "2024-05-01T06:36:00-CME-001",
+  "associatedCMEstartTime": "2024-05-01T06:36Z",
+  "associatedCMELink": "https://ccmc.gsfc.nasa.gov/DONKI/view/CME/30362/-1",
+  "featureCode": "LE",
+  "dataLevel": "0",
+  "measurementTechnique": "SWPC_CAT",
+  "imageType": "running difference",
+  "tilt": null,
+  "minorHalfWidth": null,
+  "speedMeasuredAtHeight": null,
+  "note": "Analysis based on a good fit in swpc_cat with two coronagraphs and on the source location - flare from Active Region 3657 and associated eruption with dimming to the east of the active region.",
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/CMEAnalysis/30363/-1",
+  "submissionTime": "2025-02-07T15:32Z",
+  "versionId": 3
+}
+
+================================================================================
+File: data/raw/donki/flr/flr_2024-05-01_2024-05-31.json
+Total records: 181
+
+--- Field Coverage ---
+activeRegionNum              present= 181 missing=   0 null=   4 types=NoneType, int
+beginTime                    present= 181 missing=   0 null=   0 types=str
+catalog                      present= 181 missing=   0 null=   0 types=str
+classType                    present= 181 missing=   0 null=   0 types=str
+endTime                      present= 181 missing=   0 null=   0 types=str
+flrID                        present= 181 missing=   0 null=   0 types=str
+instruments                  present= 181 missing=   0 null=   0 types=list
+link                         present= 181 missing=   0 null=   0 types=str
+linkedEvents                 present= 181 missing=   0 null= 129 types=NoneType, list
+note                         present= 181 missing=   0 null=   0 types=str
+peakTime                     present= 181 missing=   0 null=   0 types=str
+sentNotifications            present= 181 missing=   0 null= 145 types=NoneType, list
+sourceLocation               present= 181 missing=   0 null=   0 types=str
+submissionTime               present= 181 missing=   0 null=   0 types=str
+versionId                    present= 181 missing=   0 null=   0 types=int
+
+--- Timestamp Coverage ---
+
+Field: beginTime
+Available: 181
+Invalid: 0
+Earliest: 2024-05-01 05:53:00+00:00
+Latest: 2024-05-31 21:52:00+00:00
+
+Field: peakTime
+Available: 181
+Invalid: 0
+Earliest: 2024-05-01 06:57:00+00:00
+Latest: 2024-05-31 22:03:00+00:00
+
+Field: endTime
+Available: 181
+Invalid: 0
+Earliest: 2024-05-01 07:35:00+00:00
+Latest: 2024-05-31 22:09:00+00:00
+
+Field: submissionTime
+Available: 181
+Invalid: 0
+Earliest: 2024-05-02 12:53:00+00:00
+Latest: 2025-02-07 15:31:00+00:00
+
+--- Event Identifiers ---
+Identifier field: flrID
+Available identifiers: 181
+Unique identifiers: 181
+Repeated identifiers: 0
+
+--- Submission Delays (Hours) ---
+Available: 181
+Missing: 0
+Negative delays: 0
+count     181.000
+mean      115.309
+std       806.350
+min         0.317
+50%         6.167
+90%        30.700
+95%        37.333
+99%      5919.857
+max      6777.633
+
+--- Flare Classification ---
+C: 5
+M: 155
+X: 21
+
+--- Example Complete Record ---
+{
+  "flrID": "2024-05-01T05:53:00-FLR-001",
+  "catalog": "M2M_CATALOG",
+  "instruments": [
+    {
+      "displayName": "GOES-P: EXIS 1.0-8.0"
+    }
+  ],
+  "beginTime": "2024-05-01T05:53Z",
+  "peakTime": "2024-05-01T06:57Z",
+  "endTime": "2024-05-01T07:35Z",
+  "classType": "C5.3",
+  "sourceLocation": "S15W76",
+  "activeRegionNum": 13657,
+  "note": "",
+  "link": "https://ccmc.gsfc.nasa.gov/DONKI/view/FLR/36921/-1",
+  "linkedEvents": [
+    {
+      "activityID": "2024-05-01T06:36:00-CME-001"
+    }
+  ],
+  "sentNotifications": null,
+  "submissionTime": "2025-02-07T15:31Z",
+  "versionId": 1
+}
+
+Inspection completed successfully.
