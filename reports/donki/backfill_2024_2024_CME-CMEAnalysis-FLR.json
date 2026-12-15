@@ -1,0 +1,254 @@
+[
+    {
+        "endpoint": "CME",
+        "start": "2024-01-01",
+        "end": "2024-01-31",
+        "status": "processed",
+        "event_count": 116
+    },
+    {
+        "endpoint": "CME",
+        "start": "2024-02-01",
+        "end": "2024-02-29",
+        "status": "processed",
+        "event_count": 91
+    },
+    {
+        "endpoint": "CME",
+        "start": "2024-03-01",
+        "end": "2024-03-31",
+        "status": "processed",
+        "event_count": 89
+    },
+    {
+        "endpoint": "CME",
+        "start": "2024-04-01",
+        "end": "2024-04-30",
+        "status": "processed",
+        "event_count": 132
+    },
+    {
+        "endpoint": "CME",
+        "start": "2024-05-01",
+        "end": "2024-05-31",
+        "status": "skipped",
+        "event_count": 144
+    },
+    {
+        "endpoint": "CME",
+        "start": "2024-06-01",
+        "end": "2024-06-30",
+        "status": "processed",
+        "event_count": 115
+    },
+    {
+        "endpoint": "CME",
+        "start": "2024-07-01",
+        "end": "2024-07-31",
+        "status": "processed",
+        "event_count": 116
+    },
+    {
+        "endpoint": "CME",
+        "start": "2024-08-01",
+        "end": "2024-08-31",
+        "status": "processed",
+        "event_count": 138
+    },
+    {
+        "endpoint": "CME",
+        "start": "2024-09-01",
+        "end": "2024-09-30",
+        "status": "processed",
+        "event_count": 102
+    },
+    {
+        "endpoint": "CME",
+        "start": "2024-10-01",
+        "end": "2024-10-31",
+        "status": "processed",
+        "event_count": 153
+    },
+    {
+        "endpoint": "CME",
+        "start": "2024-11-01",
+        "end": "2024-11-30",
+        "status": "processed",
+        "event_count": 138
+    },
+    {
+        "endpoint": "CME",
+        "start": "2024-12-01",
+        "end": "2024-12-31",
+        "status": "processed",
+        "event_count": 178
+    },
+    {
+        "endpoint": "CMEAnalysis",
+        "start": "2024-01-01",
+        "end": "2024-01-31",
+        "status": "processed",
+        "event_count": 138
+    },
+    {
+        "endpoint": "CMEAnalysis",
+        "start": "2024-02-01",
+        "end": "2024-02-29",
+        "status": "processed",
+        "event_count": 113
+    },
+    {
+        "endpoint": "CMEAnalysis",
+        "start": "2024-03-01",
+        "end": "2024-03-31",
+        "status": "processed",
+        "event_count": 108
+    },
+    {
+        "endpoint": "CMEAnalysis",
+        "start": "2024-04-01",
+        "end": "2024-04-30",
+        "status": "processed",
+        "event_count": 138
+    },
+    {
+        "endpoint": "CMEAnalysis",
+        "start": "2024-05-01",
+        "end": "2024-05-31",
+        "status": "skipped",
+        "event_count": 182
+    },
+    {
+        "endpoint": "CMEAnalysis",
+        "start": "2024-06-01",
+        "end": "2024-06-30",
+        "status": "processed",
+        "event_count": 124
+    },
+    {
+        "endpoint": "CMEAnalysis",
+        "start": "2024-07-01",
+        "end": "2024-07-31",
+        "status": "processed",
+        "event_count": 137
+    },
+    {
+        "endpoint": "CMEAnalysis",
+        "start": "2024-08-01",
+        "end": "2024-08-31",
+        "status": "processed",
+        "event_count": 144
+    },
+    {
+        "endpoint": "CMEAnalysis",
+        "start": "2024-09-01",
+        "end": "2024-09-30",
+        "status": "processed",
+        "event_count": 120
+    },
+    {
+        "endpoint": "CMEAnalysis",
+        "start": "2024-10-01",
+        "end": "2024-10-31",
+        "status": "processed",
+        "event_count": 169
+    },
+    {
+        "endpoint": "CMEAnalysis",
+        "start": "2024-11-01",
+        "end": "2024-11-30",
+        "status": "processed",
+        "event_count": 142
+    },
+    {
+        "endpoint": "CMEAnalysis",
+        "start": "2024-12-01",
+        "end": "2024-12-31",
+        "status": "processed",
+        "event_count": 189
+    },
+    {
+        "endpoint": "FLR",
+        "start": "2024-01-01",
+        "end": "2024-01-31",
+        "status": "processed",
+        "event_count": 52
+    },
+    {
+        "endpoint": "FLR",
+        "start": "2024-02-01",
+        "end": "2024-02-29",
+        "status": "processed",
+        "event_count": 63
+    },
+    {
+        "endpoint": "FLR",
+        "start": "2024-03-01",
+        "end": "2024-03-31",
+        "status": "processed",
+        "event_count": 62
+    },
+    {
+        "endpoint": "FLR",
+        "start": "2024-04-01",
+        "end": "2024-04-30",
+        "status": "processed",
+        "event_count": 67
+    },
+    {
+        "endpoint": "FLR",
+        "start": "2024-05-01",
+        "end": "2024-05-31",
+        "status": "skipped",
+        "event_count": 181
+    },
+    {
+        "endpoint": "FLR",
+        "start": "2024-06-01",
+        "end": "2024-06-30",
+        "status": "processed",
+        "event_count": 63
+    },
+    {
+        "endpoint": "FLR",
+        "start": "2024-07-01",
+        "end": "2024-07-31",
+        "status": "processed",
+        "event_count": 114
+    },
+    {
+        "endpoint": "FLR",
+        "start": "2024-08-01",
+        "end": "2024-08-31",
+        "status": "processed",
+        "event_count": 140
+    },
+    {
+        "endpoint": "FLR",
+        "start": "2024-09-01",
+        "end": "2024-09-30",
+        "status": "processed",
+        "event_count": 83
+    },
+    {
+        "endpoint": "FLR",
+        "start": "2024-10-01",
+        "end": "2024-10-31",
+        "status": "processed",
+        "event_count": 103
+    },
+    {
+        "endpoint": "FLR",
+        "start": "2024-11-01",
+        "end": "2024-11-30",
+        "status": "processed",
+        "event_count": 96
+    },
+    {
+        "endpoint": "FLR",
+        "start": "2024-12-01",
+        "end": "2024-12-31",
+        "status": "processed",
+        "event_count": 104
+    }
+]

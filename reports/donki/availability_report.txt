@@ -1,0 +1,100 @@
+
+--- CME Availability ---
+Total records: 8953
+Valid delays: 8953
+Missing delays: 0
+Negative delays: 0
+Submitted within    6 hours:  1468/8953 (16.40%)
+Submitted within   12 hours:  3712/8953 (41.46%)
+Submitted within   24 hours:  6582/8953 (73.52%)
+Submitted within   48 hours:  7419/8953 (82.87%)
+Submitted within   72 hours:  7565/8953 (84.50%)
+Submitted within  168 hours:  7751/8953 (86.57%)
+Submitted within  720 hours:  7900/8953 (88.24%)
+
+--- Annual CME Availability ---
+ year  total_records  median_delay_hours  available_24h_pct  available_48h_pct  available_72h_pct  available_168h_pct
+ 2010             44            33145.62               0.00               0.00               0.00                0.00
+ 2011            231            16319.88               0.00               0.00               0.00                0.00
+ 2012            354            10014.42               0.00               0.00               0.00                0.00
+ 2013            357              186.63              34.17              42.30              45.66               49.02
+ 2014            692               14.84              71.82              78.90              80.35               83.67
+ 2015            523               13.02              88.72              95.79              97.71               98.28
+ 2016            334               11.52              92.22              98.50              99.40              100.00
+ 2017            222               14.05              85.14              95.50              95.50               95.95
+ 2018             51               14.35              84.31             100.00             100.00              100.00
+ 2019             66               16.04              77.27              92.42              95.45               96.97
+ 2020            143               23.15              52.45              80.42              90.91               96.50
+ 2021            510               18.41              65.88              92.16              95.69               97.65
+ 2022           1018               11.62              85.66              97.15              98.33               99.71
+ 2023           1241               12.53              89.52              97.66              98.63               99.68
+ 2024           1512               14.85              73.94              83.80              84.92               86.38
+ 2025           1655               10.23              84.35              91.54              93.66               98.31
+
+--- Flare Availability ---
+Total records: 3043
+Valid delays: 3043
+Missing delays: 0
+Negative delays: 0
+Submitted within    6 hours:  1423/3043 (46.76%)
+Submitted within   12 hours:  1971/3043 (64.77%)
+Submitted within   24 hours:  2412/3043 (79.26%)
+Submitted within   48 hours:  2610/3043 (85.77%)
+Submitted within   72 hours:  2694/3043 (88.53%)
+Submitted within  168 hours:  2875/3043 (94.48%)
+Submitted within  720 hours:  2908/3043 (95.56%)
+
+--- Annual Flare Availability ---
+ year  total_records  median_delay_hours  available_24h_pct  available_48h_pct  available_72h_pct  available_168h_pct
+ 2010              6            43111.42               0.00               0.00               0.00                0.00
+ 2011             30            33791.00               0.00               0.00               0.00                0.00
+ 2012             33            26524.20               0.00               0.00               0.00                0.00
+ 2013             28            15019.13              10.71              25.00              28.57               28.57
+ 2014            213               14.37              60.09              62.44              63.85               78.40
+ 2015            150                7.51              73.33              78.67              82.00               96.00
+ 2016             27               12.20              70.37              81.48              88.89               96.30
+ 2017             67               17.90              58.21              67.16              74.63               98.51
+ 2018              4                3.74             100.00             100.00             100.00              100.00
+ 2019              7                9.22              85.71             100.00             100.00              100.00
+ 2020              7               25.50              28.57              71.43              71.43              100.00
+ 2021             99               13.95              75.76              94.95              96.97               98.99
+ 2022            303                8.52              80.86              87.46              89.11               98.68
+ 2023            477                7.55              88.89              93.50              95.39               99.58
+ 2024           1128                5.07              83.51              91.67              94.77               98.67
+ 2025            464                3.63              89.44              92.67              96.34               99.35
+
+Analyses without an unambiguous parent start time: 0
+
+--- CME_Analysis Availability ---
+Total records: 10506
+Valid delays: 10506
+Missing delays: 0
+Negative delays: 0
+Submitted within    6 hours:  1847/10506 (17.58%)
+Submitted within   12 hours:  4553/10506 (43.34%)
+Submitted within   24 hours:  7931/10506 (75.49%)
+Submitted within   48 hours:  8858/10506 (84.31%)
+Submitted within   72 hours:  9017/10506 (85.83%)
+Submitted within  168 hours:  9167/10506 (87.25%)
+Submitted within  720 hours:  9285/10506 (88.38%)
+
+--- Annual CME_Analysis Availability ---
+ year  total_records  median_delay_hours  available_24h_pct  available_48h_pct  available_72h_pct  available_168h_pct
+ 2010             51            33910.82               0.00               0.00               0.00                0.00
+ 2011            267            16335.02               0.00               0.00               0.00                0.00
+ 2012            440            10706.89               0.00               0.00               0.00                0.00
+ 2013            429              280.83              32.17              40.56              43.36               46.39
+ 2014            815               14.55              72.76              80.25              80.86               83.19
+ 2015            620               13.30              86.77              94.52              95.65               95.97
+ 2016            411               11.67              91.00              97.57              98.54               99.27
+ 2017            277               14.53              83.39              95.67              96.03               97.47
+ 2018             62               16.32              80.65              93.55              95.16               95.16
+ 2019             78               15.21              75.64              91.03              96.15               97.44
+ 2020            179               21.77              58.66              87.71              97.77              100.00
+ 2021            652               19.14              63.04              89.88              94.79               98.47
+ 2022           1237               11.70              83.35              94.75              96.60               98.71
+ 2023           1482               12.29              89.61              97.50              98.72               99.66
+ 2024           1704               13.62              79.34              88.91              90.32               91.90
+ 2025           1802                8.52              95.50              98.45              99.00               99.72
+
+Availability reports saved to: reports/donki

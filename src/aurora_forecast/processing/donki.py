@@ -276,9 +276,24 @@ def validate_range(
         )
 
 
+def ensure_utc_timestamps(
+    df: pd.DataFrame,
+    columns: list[str],
+) -> pd.DataFrame:
+    """Normalize timestamp columns, including all-NaT columns."""
+    df = df.copy()
+    for column in columns:
+        df[column] = pd.to_datetime(
+            df[column], utc=True, errors="raise", format="mixed"
+        )
+    return df
+
+
 def validate_cme_events(
     df: pd.DataFrame,
 ) -> None:
+
+    df = ensure_utc_timestamps(df, ["start_time", "submission_time"])
 
     if df.empty:
         return
@@ -288,17 +303,133 @@ def validate_cme_events(
             "Missing CME start time"
         )
 
-    valid = df["submission_time"].notna()
-
     invalid = (
-        df.loc[valid, "submission_time"]
-        < df.loc[valid, "start_time"]
+        df["submission_time"].notna()
+        & (
+            df["submission_time"]
+            < df["start_time"]
+        )
     )
 
     if invalid.any():
         raise ValueError(
             "CME submission precedes start time"
         )
+
+
+def quarantine_invalid_cme_events(
+    cme_df: pd.DataFrame,
+    analysis_df: pd.DataFrame,
+    quarantine_dir: Path = Path(
+        "data/quarantine/donki"
+    ),
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+
+    cme_df = ensure_utc_timestamps(cme_df, ["start_time", "submission_time"])
+
+    invalid_mask = (
+        cme_df["submission_time"].notna()
+        & (
+            cme_df["submission_time"]
+            < cme_df["start_time"]
+        )
+    )
+
+    invalid_ids = set(
+        cme_df.loc[invalid_mask, "cme_id"]
+    )
+
+    # Conservatively quarantine all versions
+    # of an affected CME.
+    event_mask = cme_df["cme_id"].isin(
+        invalid_ids
+    )
+
+    analysis_mask = analysis_df["cme_id"].isin(
+        invalid_ids
+    )
+
+    quarantined_events = cme_df.loc[
+        event_mask
+    ].copy()
+
+    quarantined_analyses = analysis_df.loc[
+        analysis_mask
+    ].copy()
+
+    quarantined_events[
+        "quarantine_reason"
+    ] = "inconsistent_cme_submission_time"
+
+    quarantined_analyses[
+        "quarantine_reason"
+    ] = "invalid_parent_cme_timestamp"
+
+    quarantined_events["delay_hours"] = (
+        quarantined_events["submission_time"]
+        - quarantined_events["start_time"]
+    ).dt.total_seconds() / 3600
+
+    clean_events = cme_df.loc[
+        ~event_mask
+    ].copy().reset_index(drop=True)
+
+    clean_analyses = analysis_df.loc[
+        ~analysis_mask
+    ].copy().reset_index(drop=True)
+
+    quarantine_dir.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+
+    save_dataframe(
+        quarantined_events,
+        quarantine_dir
+        / "invalid_cme_events.parquet",
+    )
+
+    save_dataframe(
+        quarantined_analyses,
+        quarantine_dir
+        / "invalid_cme_analyses.parquet",
+    )
+
+    print("\n--- CME Data Quality Summary ---")
+
+    print(f"Original CME records: {len(cme_df)}")
+
+    print(
+        f"Invalid CME timestamps: "
+        f"{invalid_mask.sum()}"
+    )
+
+    print(
+        f"Quarantined CME IDs: "
+        f"{len(invalid_ids)}"
+    )
+
+    print(
+        f"Quarantined CME records: "
+        f"{len(quarantined_events)}"
+    )
+
+    print(
+        f"Quarantined CME analyses: "
+        f"{len(quarantined_analyses)}"
+    )
+
+    print(
+        f"Remaining CME records: "
+        f"{len(clean_events)}"
+    )
+
+    print(
+        f"Remaining CME analyses: "
+        f"{len(clean_analyses)}"
+    )
+
+    return clean_events, clean_analyses
 
 
 def validate_cme_analyses(
@@ -331,6 +462,10 @@ def validate_cme_analyses(
 def validate_flares(
     df: pd.DataFrame,
 ) -> None:
+
+    df = ensure_utc_timestamps(
+        df, ["begin_time", "peak_time", "end_time", "submission_time"]
+    )
 
     if df.empty:
         return
@@ -458,94 +593,247 @@ def save_dataframe(
         f"Saved {len(df)} records to {path}"
     )
 
-def load_raw_events(
-    endpoint: str,
-    raw_dir: Path = RAW_DIR,
-) -> list[dict]:
 
-    directory = raw_dir / endpoint.lower()
-
-    files = sorted(
-        path
-        for path in directory.glob("*.json")
-        if not path.name.endswith(".meta.json")
-    )
-
-    if not files:
-        raise FileNotFoundError(
-            f"No raw files for {endpoint}"
-        )
-
-    events = []
-
-    for path in files:
-
-        with path.open(
-            "r",
-            encoding="utf-8",
-        ) as file:
-
-            records = json.load(file)
-
-        if not isinstance(records, list):
-            raise ValueError(
-                f"Invalid JSON structure: {path}"
-            )
-
-        if not all(
-            isinstance(record, dict)
-            for record in records
-        ):
-            raise ValueError(
-                f"Invalid records: {path}"
-            )
-
-        events.extend(records)
-
-    return events
-
-
-def build_dataframe(
-    records: list[dict],
-    columns: list[str],
+def clean_cme_coordinates(
+    df: pd.DataFrame,
+    report_dir: Path = Path("reports/donki"),
 ) -> pd.DataFrame:
 
-    df = pd.DataFrame(
-        records,
-        columns=columns,
-    )
+    df = df.copy()
 
-    df = df.drop_duplicates(
-        subset=["record_id"]
-    )
-
-    return df.reset_index(drop=True)
-
-
-def save_dataframe(
-    df: pd.DataFrame,
-    path: Path,
-) -> None:
-
-    path.parent.mkdir(
+    report_dir.mkdir(
         parents=True,
         exist_ok=True,
     )
 
-    temporary_path = path.with_suffix(
-        ".parquet.tmp"
+    coordinate_columns = [
+        "latitude_deg",
+        "longitude_deg",
+    ]
+
+    quality_records = []
+
+    print("\n--- CME Coordinate Cleaning ---")
+
+    for column in coordinate_columns:
+
+        sentinel_mask = df[column].isin([
+            999.0,
+            -999.0,
+        ])
+
+        affected = df.loc[
+            sentinel_mask,
+            [
+                "cme_id",
+                "analysis_id",
+                "record_id",
+                column,
+            ],
+        ].copy()
+
+        affected = affected.rename(
+            columns={column: "original_value"}
+        )
+
+        affected["field"] = column
+
+        affected["reason"] = (
+            "invalid_coordinate_placeholder"
+        )
+
+        quality_records.append(affected)
+
+        # Preserve a data-quality indicator.
+        df[f"{column}_placeholder"] = (
+            sentinel_mask.astype("int8")
+        )
+
+        # Convert invalid coordinates to missing.
+        df.loc[sentinel_mask, column] = float("nan")
+
+        print(f"\nColumn: {column}")
+
+        print(
+            f"Placeholders converted: "
+            f"{sentinel_mask.sum()}"
+        )
+
+        print(
+            f"Total missing after cleaning: "
+            f"{df[column].isna().sum()}"
+        )
+
+    quality_df = pd.concat(
+        quality_records,
+        ignore_index=True,
     )
 
-    df.to_parquet(
-        temporary_path,
+    quality_df.to_csv(
+        report_dir / "cme_coordinate_corrections.csv",
         index=False,
     )
 
-    temporary_path.replace(path)
+    print(
+        f"\nTotal coordinate corrections: "
+        f"{len(quality_df)}"
+    )
 
     print(
-        f"Saved {len(df)} records to {path}"
+        "Coordinate audit saved to: "
+        f"{report_dir / 'cme_coordinate_corrections.csv'}"
     )
+
+    return df
+
+
+def quarantine_invalid_flares(
+    flare_df: pd.DataFrame,
+    quarantine_dir: Path = Path(
+        "data/quarantine/donki"
+    ),
+) -> pd.DataFrame:
+
+    df = ensure_utc_timestamps(
+        flare_df, ["begin_time", "peak_time", "end_time", "submission_time"]
+    )
+
+    timestamp_pairs = [
+        ("begin_time", "peak_time"),
+        ("peak_time", "end_time"),
+        ("begin_time", "end_time"),
+        ("begin_time", "submission_time"),
+    ]
+
+
+    invalid_mask = df["begin_time"].isna()
+
+    reasons = pd.Series(
+        "",
+        index=df.index,
+        dtype="object",
+    )
+
+    reasons.loc[invalid_mask] = (
+        "missing_begin_time;"
+    )
+
+    print("\n--- Solar Flare Data Quality ---")
+    print(f"Original flare records: {len(df)}")
+
+    for earlier, later in timestamp_pairs:
+
+        available = (
+            df[earlier].notna()
+            & df[later].notna()
+        )
+
+        violations = (
+            available
+            & (df[earlier] > df[later])
+        )
+
+        reasons.loc[violations] += (
+            f"{earlier}_after_{later};"
+        )
+
+        invalid_mask |= violations
+
+        print(
+            f"{earlier} > {later}: "
+            f"{violations.sum()}"
+        )
+
+    # Quarantine all versions of affected flares.
+    invalid_ids = set(
+        df.loc[invalid_mask, "flare_id"]
+    )
+
+    quarantine_mask = df["flare_id"].isin(
+        invalid_ids
+    )
+
+    quarantined = df.loc[
+        quarantine_mask
+    ].copy()
+
+    quarantined["quarantine_reason"] = (
+        reasons.loc[quarantine_mask]
+        .str.rstrip(";")
+        .replace(
+            "",
+            "invalid_flare_record_version",
+        )
+    )
+
+    clean = df.loc[
+        ~quarantine_mask
+    ].copy().reset_index(drop=True)
+
+    quarantine_dir.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+
+    save_dataframe(
+        quarantined,
+        quarantine_dir
+        / "invalid_solar_flares.parquet",
+    )
+
+    quarantined.to_csv(
+        quarantine_dir
+        / "invalid_solar_flares.csv",
+        index=False,
+    )
+
+    print(
+        f"\nInvalid flare timestamps: "
+        f"{invalid_mask.sum()}"
+    )
+
+    print(
+        f"Quarantined flare IDs: "
+        f"{len(invalid_ids)}"
+    )
+
+    print(
+        f"Quarantined flare records: "
+        f"{len(quarantined)}"
+    )
+
+    print(
+        f"Remaining flare records: "
+        f"{len(clean)}"
+    )
+
+    if len(df) > 0:
+
+        print(
+            "Quarantined percentage: "
+            f"{len(quarantined) / len(df) * 100:.4f}%"
+        )
+
+    if not quarantined.empty:
+
+        print("\n--- Invalid Flare Examples ---")
+
+        print(
+            quarantined[
+                [
+                    "flare_id",
+                    "begin_time",
+                    "peak_time",
+                    "end_time",
+                    "submission_time",
+                    "class_type",
+                    "quarantine_reason",
+                ]
+            ].head(20).to_string(index=False)
+        )
+
+    return clean
+
 
 def process_donki(
     raw_dir: Path = RAW_DIR,
@@ -683,6 +971,23 @@ def process_donki(
             flare_df[column]
         ).astype("float64")
 
+    # Stage 1: Quarantine invalid CME events.
+    cme_df, analysis_df = quarantine_invalid_cme_events(
+        cme_df,
+        analysis_df,
+    )
+
+    # Stage 2: Clean invalid CME coordinates.
+    analysis_df = clean_cme_coordinates(
+        analysis_df
+    )
+
+    # Stage 3: Quarantine invalid solar flares.
+    flare_df = quarantine_invalid_flares(
+        flare_df
+    )
+
+    # Stage 4: Strict validation.
     validate_cme_events(cme_df)
     validate_cme_analyses(analysis_df)
     validate_flares(flare_df)
@@ -690,33 +995,6 @@ def process_donki(
     print("\n--- DONKI Processing Summary ---")
 
     print(f"Raw CME events: {len(raw_cmes)}")
-
-    print(
-        f"Raw standalone analyses: "
-        f"{len(raw_analyses)}"
-    )
-
-    print(f"Raw solar flares: {len(raw_flares)}")
-
-    print(
-        f"\nNormalized CME records: "
-        f"{len(cme_df)}"
-    )
-
-    print(
-        f"Normalized analysis records: "
-        f"{len(analysis_df)}"
-    )
-
-    print(
-        f"Normalized flare records: "
-        f"{len(flare_df)}"
-    )
-
-    print(
-        f"Duplicate analysis records removed: "
-        f"{len(analysis_records) - len(analysis_df)}"
-    )
 
     print("\n--- Data Availability ---")
 

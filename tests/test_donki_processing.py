@@ -248,3 +248,278 @@ def test_distinct_analysis_versions():
     )
 
     assert len(df) == 2
+
+
+from aurora_forecast.processing.donki import (
+    quarantine_invalid_cme_events,
+)
+
+
+def test_quarantine_invalid_cme(tmp_path):
+
+    valid = normalize_cme_event({
+        "activityID": "CME-VALID",
+        "startTime": "2024-05-08T10:00Z",
+        "submissionTime": "2024-05-08T12:00Z",
+    })
+
+    invalid = normalize_cme_event({
+        "activityID": "CME-INVALID",
+        "startTime": "2024-05-08T10:00Z",
+        "submissionTime": "2024-05-08T08:00Z",
+    })
+
+    cme_df = pd.DataFrame([valid, invalid])
+
+    analysis_df = pd.DataFrame([
+        normalize_cme_analysis({
+            "associatedCMEID": "CME-VALID",
+            "speed": 1000,
+        }),
+        normalize_cme_analysis({
+            "associatedCMEID": "CME-INVALID",
+            "speed": 1500,
+        }),
+    ])
+
+    clean_events, clean_analyses = (
+        quarantine_invalid_cme_events(
+            cme_df,
+            analysis_df,
+            quarantine_dir=tmp_path,
+        )
+    )
+
+    assert len(clean_events) == 1
+    assert len(clean_analyses) == 1
+
+    assert clean_events.iloc[0][
+        "cme_id"
+    ] == "CME-VALID"
+
+    assert clean_analyses.iloc[0][
+        "cme_id"
+    ] == "CME-VALID"
+
+    quarantined = pd.read_parquet(
+        tmp_path / "invalid_cme_events.parquet"
+    )
+
+    assert len(quarantined) == 1
+
+    assert quarantined.iloc[0][
+        "cme_id"
+    ] == "CME-INVALID"
+
+    assert quarantined.iloc[0][
+        "delay_hours"
+    ] == pytest.approx(-2.0)
+
+    validate_cme_events(clean_events)
+
+
+def test_quarantine_all_valid(tmp_path):
+
+    event = normalize_cme_event({
+        "activityID": "CME-VALID",
+        "startTime": "2024-05-08T10:00Z",
+        "submissionTime": "2024-05-08T12:00Z",
+    })
+
+    analysis = normalize_cme_analysis({
+        "associatedCMEID": "CME-VALID",
+        "speed": 1000,
+    })
+
+    clean_events, clean_analyses = (
+        quarantine_invalid_cme_events(
+            pd.DataFrame([event]),
+            pd.DataFrame([analysis]),
+            quarantine_dir=tmp_path,
+        )
+    )
+
+    assert len(clean_events) == 1
+    assert len(clean_analyses) == 1
+
+    assert pd.read_parquet(
+        tmp_path / "invalid_cme_events.parquet"
+    ).empty
+
+    assert pd.read_parquet(
+        tmp_path / "invalid_cme_analyses.parquet"
+    ).empty
+
+
+def test_quarantine_missing_submission(tmp_path):
+
+    event = normalize_cme_event({
+        "activityID": "CME-MISSING",
+        "startTime": "2024-05-08T10:00Z",
+        "submissionTime": None,
+    })
+
+    analysis = normalize_cme_analysis({
+        "associatedCMEID": "CME-MISSING",
+        "speed": 1000,
+    })
+
+    clean_events, clean_analyses = (
+        quarantine_invalid_cme_events(
+            pd.DataFrame([event]),
+            pd.DataFrame([analysis]),
+            quarantine_dir=tmp_path,
+        )
+    )
+
+    assert len(clean_events) == 1
+    assert len(clean_analyses) == 1
+
+    assert pd.isna(
+        clean_events.iloc[0]["submission_time"]
+    )
+
+from aurora_forecast.processing.donki import (
+    quarantine_invalid_flares,
+)
+
+
+def make_flare(**overrides):
+
+    record = {
+        "flrID": "FLR-001",
+        "beginTime": "2024-05-08T10:00Z",
+        "peakTime": "2024-05-08T10:30Z",
+        "endTime": "2024-05-08T11:00Z",
+        "submissionTime": "2024-05-08T12:00Z",
+        "classType": "M5.2",
+    }
+
+    record.update(overrides)
+
+    return normalize_flare(record)
+
+
+@pytest.mark.parametrize(
+    "overrides,expected_reason",
+    [
+        (
+            {"peakTime": "2024-05-08T09:00Z"},
+            "begin_time_after_peak_time",
+        ),
+        (
+            {"endTime": "2024-05-08T10:15Z"},
+            "peak_time_after_end_time",
+        ),
+        (
+            {"endTime": "2024-05-08T09:00Z"},
+            "begin_time_after_end_time",
+        ),
+        (
+            {"submissionTime": "2024-05-08T08:00Z"},
+            "begin_time_after_submission_time",
+        ),
+        (
+            {"beginTime": None},
+            "missing_begin_time",
+        ),
+    ],
+)
+
+def test_quarantine_invalid_flare(
+    overrides,
+    expected_reason,
+    tmp_path,
+):
+
+    invalid = make_flare(**overrides)
+
+    clean = quarantine_invalid_flares(
+        pd.DataFrame([invalid]),
+        quarantine_dir=tmp_path,
+    )
+
+    assert clean.empty
+
+    quarantined = pd.read_parquet(
+        tmp_path / "invalid_solar_flares.parquet"
+    )
+
+    assert len(quarantined) == 1
+
+    assert expected_reason in quarantined.iloc[0][
+        "quarantine_reason"
+    ]
+
+
+def test_valid_flare_preserved(tmp_path):
+
+    valid = make_flare()
+
+    clean = quarantine_invalid_flares(
+        pd.DataFrame([valid]),
+        quarantine_dir=tmp_path,
+    )
+
+    assert len(clean) == 1
+
+    validate_flares(clean)
+
+
+def test_missing_peak_time_preserved(tmp_path):
+
+    flare = make_flare(peakTime=None)
+
+    clean = quarantine_invalid_flares(
+        pd.DataFrame([flare]),
+        quarantine_dir=tmp_path,
+    )
+
+    assert len(clean) == 1
+
+    assert pd.isna(
+        clean.iloc[0]["peak_time"]
+    )
+
+
+def test_quarantine_flare_versions(tmp_path):
+
+    valid = make_flare()
+
+    invalid = make_flare(
+        peakTime="2024-05-08T09:00Z"
+    )
+
+    clean = quarantine_invalid_flares(
+        pd.DataFrame([valid, invalid]),
+        quarantine_dir=tmp_path,
+    )
+
+    assert clean.empty
+
+    quarantined = pd.read_parquet(
+        tmp_path / "invalid_solar_flares.parquet"
+    )
+
+    assert len(quarantined) == 2
+
+
+def test_mixed_flare_records(tmp_path):
+
+    valid = make_flare(flrID="FLR-VALID")
+
+    invalid = make_flare(
+        flrID="FLR-INVALID",
+        peakTime="2024-05-08T09:00Z",
+    )
+
+    clean = quarantine_invalid_flares(
+        pd.DataFrame([valid, invalid]),
+        quarantine_dir=tmp_path,
+    )
+
+    assert len(clean) == 1
+
+    assert clean.iloc[0]["flare_id"] == "FLR-VALID"
+
+    validate_flares(clean)
